@@ -14,23 +14,42 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+# Solar Cell Intelligence Platform
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+An advanced laboratory characterization suite for next-generation photovoltaics.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🔬 Physics & Engineering Logic
 
-## Learn More
+### 1. Diode Characterization
+The platform utilizes the **Single Diode Model** to extract device physics from I-V measurements:
+$$J = J_{ph} - J_0 \left[ \exp\left( \frac{q(V + J R_s)}{n k T} \right) - 1 \right] - \frac{V + J R_s}{R_{sh}}$$
+- **Series Resistance ($R_s$)**: Extracted from the slope near $V_{oc}$.
+- **Shunt Resistance ($R_{sh}$)**: Calculated from the slope near $J_{sc}$ to detect leakage.
+- **Ideality Factor ($n$)**: Determines the recombination mechanisms within the junction.
 
-To learn more about Next.js, take a look at the following resources:
+### 2. AI-Powered Predictive Analytics
+- **Degradation Modeling**: Uses exponential decay fitting to predict the T80 lifetime (time to 80% efficiency).
+- **Hysteresis Analysis**: Quantifies charging effects and ion migration in perovskite cells by calculating the integral area difference between bi-directional scans.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🚀 Key Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Virtual Simulator**: Physics-based digital twin for prototype exploration.
+- **Bi-directional Scan Support**: Full characterization of hysteresis effects.
+- **Professional PDF Reporting**: Automated synthesis of research-grade reports.
+- **Multi-Cell Comparison**: Overlay analysis for benchmark evaluation.
 
-## Deploy on Vercel
+## 🛠 Tech Stack
+- **Framework**: Next.js 14, TypeScript
+- **Styling**: Tailwind CSS (Glassmorphism Design System)
+- **Database**: Supabase (PostgreSQL + Real-time)
+- **Visualization**: Recharts, jspdf, html2canvas
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📦 Deployment Guide
+
+1. Clone the repository.
+2. Setup Supabase project and apply `schema.sql`.
+3. Configure `.env.local` with `NEXT_PUBLIC_SUPABASE_URL` and `ANON_KEY`.
+4. Run `npm install && npm run dev`.
+5. Deploy to Vercel with one click.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
