@@ -31,12 +31,19 @@ export default function CSVIngestor({ cellId, activeArea, onUploadComplete }: CS
                 try {
                     // Expected CSV format: Voltage(V), Current(A)
                     // We'll map them to the database schema
-                    const measurements = results.data.map((row: any) => ({
-                        cell_id: cellId,
-                        voltage_v: row['Voltage(V)'] || row['voltage'] || row['V'],
-                        current_a: row['Current(A)'] || row['current'] || row['I'],
-                        current_density_ma_cm2: ((row['Current(A)'] || row['current'] || row['I']) / activeArea) * 1000,
-                    })).filter(m => typeof m.voltage_v === 'number' && typeof m.current_a === 'number');
+                    const measurements = results.data.map((row: any) => {
+                        const voltage = row['Voltage(V)'] || row['voltage'] || row['V'];
+                        const current = row['Current(A)'] || row['current'] || row['I'];
+                        const direction = row['ScanDirection'] || row['direction'] || 'forward';
+
+                        return {
+                            cell_id: cellId,
+                            voltage_v: voltage,
+                            current_a: current,
+                            current_density_ma_cm2: (current / activeArea) * 1000,
+                            scan_direction: direction.toLowerCase().includes('back') ? 'backward' : 'forward',
+                        };
+                    }).filter(m => typeof m.voltage_v === 'number' && typeof m.current_a === 'number');
 
                     if (measurements.length === 0) {
                         throw new Error('No valid data found in CSV. Required columns: Voltage(V), Current(A)');
