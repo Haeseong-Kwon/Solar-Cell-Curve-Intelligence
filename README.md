@@ -1,5 +1,10 @@
 # Research Report: AI-based Characterization of Next-Generation Photovoltaics & Efficiency Optimization
 
+<div align="center">
+  <img src="solar_cell_intelligence_demo.gif" width="85%" />
+  <p><i>AI 기반의 I-V 커브 피팅 및 태양전지 성능 파라미터 추출 프로세스 시연 화면입니다. 단일 다이오드 모델(Single Diode Model)을 기반으로 소자의 전기적 손실 요인을 정량화하고, 실시간 효율 분석을 통해 연구 및 제조 공정의 최적화 의사결정을 지원합니다.</i></p>
+</div>
+
 ## 1. Research Motivation & Physical Significance
 본 연구는 차세대 태양전지(Next-generation Photovoltaics) 소자의 전기적 특성을 정밀 분석하고, 광전 변환 효율(PCE, Power Conversion Efficiency)을 극대화하기 위한 AI 기반 진단 시스템 구축을 목적으로 한다. 태양전지의 I-V 커브(Current-Voltage Curve)는 광전하 생성, 수송 및 재결합 과정을 포괄하는 핵심 물리 지표이며, 이를 통해 소자의 내부 동작 매커니즘을 규명한다.
 
