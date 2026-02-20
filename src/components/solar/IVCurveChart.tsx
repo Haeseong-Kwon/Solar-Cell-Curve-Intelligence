@@ -82,6 +82,7 @@ export default function IVCurveChart({ data, fittedData = [], className }: IVCur
                             label={{ value: 'J (mA/cm²)', angle: -90, position: 'insideLeft', offset: 0 }}
                             stroke="#64748b"
                             fontSize={12}
+                            domain={['auto', 'auto']}
                         />
                         <Tooltip
                             contentStyle={{ backgroundColor: '#1e293b', border: 'none', borderRadius: '8px', color: '#f8fafc' }}
@@ -109,6 +110,7 @@ export default function IVCurveChart({ data, fittedData = [], className }: IVCur
 
                         <Scatter
                             data={forwardData}
+                            dataKey="currentDensity"
                             name={backwardData.length > 0 ? "Measured (Forward)" : "Measured"}
                             fill="#6366f1"
                             line={false}
@@ -118,6 +120,7 @@ export default function IVCurveChart({ data, fittedData = [], className }: IVCur
                         {backwardData.length > 0 && (
                             <Scatter
                                 data={backwardData}
+                                dataKey="currentDensity"
                                 name="Measured (Backward)"
                                 fill="#f43f5e"
                                 line={false}
